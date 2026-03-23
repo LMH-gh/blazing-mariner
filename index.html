@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="一款精美的网页版贪吃蛇游戏，吃多了会打嗝！">
+  <title>贪吃蛇 · 打嗝版</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <!-- 动态漂浮光球 -->
+  <div class="bg-orb bg-orb--cyan" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb--fuchsia" aria-hidden="true"></div>
+
+  <!-- 主容器（毛玻璃） -->
+  <main class="glass-container" id="game-container">
+    <h1 class="title">🐍 贪吃蛇 · 打嗝版</h1>
+
+    <!-- 信息面板 -->
+    <div class="info-bar">
+      <div class="score-panel">
+        <span class="label">分数</span>
+        <span class="value" id="score">0</span>
+      </div>
+      <div class="score-panel">
+        <span class="label">最高分</span>
+        <span class="value" id="high-score">0</span>
+      </div>
+    </div>
+
+    <!-- 饱腹度条 -->
+    <div class="fullness-bar-wrapper">
+      <span class="fullness-label">饱腹度</span>
+      <div class="fullness-track">
+        <div class="fullness-fill" id="fullness-fill"></div>
+      </div>
+    </div>
+
+    <!-- 游戏画布 -->
+    <div class="canvas-frame" id="canvas-frame">
+      <canvas id="game-canvas" width="400" height="400"></canvas>
+      <!-- 游戏覆盖层 -->
+      <div class="overlay" id="overlay">
+        <div class="overlay-content">
+          <h2 class="overlay-title" id="overlay-title">贪吃蛇 · 打嗝版</h2>
+          <p class="overlay-desc" id="overlay-desc">吃得太多会打嗝哦！<br>使用键/WASD 移动，<kbd>E</kbd> 键断尾求生</p>
+          <button class="btn-neon" id="btn-start">开始游戏</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 打嗝提示 -->
+    <div class="burp-toast" id="burp-toast">嗝～！🫧</div>
+
+    <!-- 移动端虚拟方向键 -->
+    <div class="mobile-controls" id="mobile-controls">
+      <div class="d-row">
+        <button class="d-btn" id="d-drop" title="断尾" style="color:var(--fuchsia-400); font-size:1rem; flex-shrink:0;">E</button>
+        <button class="d-btn d-up" id="d-up">▲</button>
+        <div style="width: 52px"></div>
+      </div>
+      <div class="d-row">
+        <button class="d-btn d-left" id="d-left">◀</button>
+        <button class="d-btn d-down" id="d-down">▼</button>
+        <button class="d-btn d-right" id="d-right">▶</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
